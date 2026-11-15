@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
-fetch('http://localhost:8080/api/hello')
-  .then((response) => response.json())
-  .then((data) => console.log(data))
-  .catch((error) => console.error(error))
+import AlertContainer from './components/alert/AlertContainer.vue'
+import LoadingOverlay from './components/alert/LoadingOverlay.vue'
 </script>
 
 <template>
@@ -22,6 +20,9 @@ fetch('http://localhost:8080/api/hello')
   </header>
 
   <RouterView />
+
+  <AlertContainer />
+  <LoadingOverlay />
 </template>
 
 <style scoped>

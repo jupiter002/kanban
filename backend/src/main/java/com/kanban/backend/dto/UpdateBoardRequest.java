@@ -1,0 +1,13 @@
+package com.kanban.backend.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record UpdateBoardRequest(
+    @NotBlank (message = "제목을 입력하세요.")
+    @Size (max = 100, message = "제목은 최대 100자까지 입력 가능합니다.")
+    String title,
+
+    @Size (max = 500, message = "설명은 최대 500자까지 입력 가능합니다.")
+    String description) {
+}

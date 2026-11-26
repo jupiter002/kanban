@@ -51,7 +51,7 @@ kanban/
 - `BackendApplication.java` — Spring Boot 진입점
 - `controller/` — `@RestController` (현재 `TestController`의 `GET /api/hello`)
 - 의존성은 `spring-boot-starter-webmvc`뿐 (DB/JPA/Security 미도입). 설정은 `src/main/resources/application.yaml`
-- 기능 추가 시 `controller/`, `service/`, `repository/`, `domain/` 등 계층별 패키지를 `com.kanban.backend` 아래에 둔다.
+- 기능 추가 시 `controller/`, `service/`, `repository/`, `entity/` 등 계층별 패키지를 `com.kanban.backend` 아래에 둔다.
 
 ## 코드 스타일
 - Frontend: Prettier — 세미콜론 없음, 작은따옴표, printWidth 100. `.editorconfig` 기준 2칸 들여쓰기

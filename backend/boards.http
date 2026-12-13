@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:8080/api/boards
+
+### 1. 목록 → 200 (처음에는 [])
+GET {{baseUrl}}
+
+### 2. 생성 → 201, description은 null
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "개인 할 일", "description": "" }
+
+### 3. 수정 → 200, updatedAt 변경 / 콘솔에 update boards 로그 확인
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{ "title": "회사 업무", "description": "업무용 보드" }
+
+### 4. 삭제 → 204
+DELETE {{baseUrl}}/1
+
+### 5. 없는 id → 404
+PATCH {{baseUrl}}/9999
+Content-Type: application/json
+
+{ "title": "없음", "description": null }
+
+### 6. 빈 제목 → 400 "제목을 입력하세요."
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "", "description": null }
+
+### 7. 깨진 JSON → 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title":
+
+### 8. 허용하지 않는 메서드 → 405
+PUT {{baseUrl}}/1
+
+### 9. 없는 URL → 404
+GET http://localhost:8080/api/boardz

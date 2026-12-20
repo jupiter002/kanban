@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useAlertStore } from '@/stores/alert'
-import { fetchJson, useAsync } from '@/composables/useAsync'
+import { useAsync } from '@/composables/useAsync'
+import { fetchJson } from '@/api/client'
 
 const alertStore = useAlertStore()
 
